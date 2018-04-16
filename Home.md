@@ -4,6 +4,7 @@
 - m4.xlarge
 - m3.xlarge
 
+![](https://github.com/josephlim75/research/blob/master/Bluedata1.png)
 
 
 ## Docker Logging Gotchas
