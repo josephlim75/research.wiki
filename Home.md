@@ -6,6 +6,7 @@
 
 ![](https://github.com/josephlim75/research/blob/master/Bluedata1.png)
 
+![](https://github.com/josephlim75/research/blob/master/Bluedata2.png)
 
 ## Docker Logging Gotchas
 Use Logspout/ Sematext Docker Agent
