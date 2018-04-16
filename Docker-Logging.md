@@ -7,3 +7,5 @@ https://github.com/looplab/logspout-logstash
 https://hub.docker.com/r/amouat/logspout-logstash/
 
 https://stackoverflow.com/questions/39714200/multiline-filter-with-logspout
+
+https://www.infoq.com/news/2015/12/dockercon-docker-monitoring/
