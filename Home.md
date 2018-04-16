@@ -8,10 +8,6 @@ https://azure.microsoft.com/en-us/blog/on-premises-and-cloud-hybrid-hadoop-data-
 - m4.xlarge
 - m3.xlarge
 
-![](https://github.com/josephlim75/research/blob/master/Bluedata1.png)
-
-![](https://github.com/josephlim75/research/blob/master/Bluedata2.png)
-
 ## Docker Logging Gotchas
 Use Logspout/ Sematext Docker Agent
 https://jaxenter.com/docker-logging-gotchas-137049.html
