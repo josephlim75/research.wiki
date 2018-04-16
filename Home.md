@@ -1,3 +1,7 @@
+## Analytics
+
+https://azure.microsoft.com/en-us/blog/on-premises-and-cloud-hybrid-hadoop-data-pipelines-with-hortonworks-and-cortana-analytics/
+
 ## AWS
 
 - m4.2xlarge
