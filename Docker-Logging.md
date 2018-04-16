@@ -8,4 +8,8 @@ https://hub.docker.com/r/amouat/logspout-logstash/
 
 https://stackoverflow.com/questions/39714200/multiline-filter-with-logspout
 
+## Prometheus + cAdvisor
+
 https://www.infoq.com/news/2015/12/dockercon-docker-monitoring/
+
+https://labs.bawi.io/monitoring-containers-with-prometheus-ffde286c17f7
