@@ -1,4 +1,7 @@
 ## BlueData Configuration
+
+https://www.bluedata.com/blog/2017/09/deep-learning-with-bigdl-and-apache-spark-on-docker/
+
 https://www.bluedata.com/blog/2016/06/app-workbench-managing-big-data-apps/
 
 ![](https://github.com/josephlim75/research/blob/master/Bluedata1.png)
