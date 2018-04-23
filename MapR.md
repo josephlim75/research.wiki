@@ -12,6 +12,8 @@ https://community.mapr.com/community/exchange/blog/2016/12/19/how-to-create-inst
 
 ## Calculate Hadoop Cluster Sizing
 
+https://0x0fff.com/hadoop-cluster-sizing/
+
 This is a formula to estimate Hadoop storage (H):
 
 H=crS/(1-i)
