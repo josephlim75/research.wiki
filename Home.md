@@ -24,8 +24,4 @@ https://github.com/josephlim75/logspout
 https://www.youtube.com/watch?v=C4YV-9CrawA
 https://fabxc.org/blog/2017-04-10-writing-a-tsdb
 
-# research
 
-## Ansible Tips
-- coole 1
-- coole 2
