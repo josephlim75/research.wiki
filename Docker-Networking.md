@@ -1,0 +1,1 @@
+https://hicu.be/bridge-vs-macvlan
