@@ -1,8 +1,8 @@
-# Material UI
+### Material UI
 
 https://mdbootstrap.com/components/
 
-# HighCharts
+### HighCharts
 
 Highcharts is not a real Free Software/Open Source project, because it disallows commercial use.
 
