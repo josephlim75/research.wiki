@@ -1,3 +1,31 @@
+## HW Sizing
+
+Example Architecture
+The following example architecture provides specifications for a standard compute/storage node for general purposes, and two sample rack configurations made up of the standard nodes. MapR is able to make effective use of more drives per node than standard Hadoop, so each node should present enough face plate area to allow a large number of drives. The standard node specification allows for either 2 or 4 1Gb/s ethernet network interfaces.
+
+Standard Compute/Storage Node
+    2U Chassis
+    Single motherboard, dual socket
+    2 x 4-core + 32 GB RAM or 2 x 6-core + 48 GB RAM
+    12 x 2 TB 7200-RPM drives
+    2 or 4 network interfaces
+    (on-board NIC + additional NIC)
+    OS on single partition on one drive (remainder of drive used for storage)
+
+Standard 50TB Rack Configuration
+    10 standard compute/storage nodes
+    (10 x 12 x 2 TB storage; 3x replication, 25% margin)
+    24-port 1 Gb/s rack-top switch with 2 x 10Gb/s uplink
+    Add second switch if each node uses 4 network interfaces
+
+Standard 100TB Rack Configuration
+    20 standard nodes
+    (20 x 12 x 2 TB storage; 3x replication, 25% margin)
+    48-port 1 Gb/s rack-top switch with 4 x 10Gb/s uplink
+    Add second switch if each node uses 4 network interfaces
+
+To grow the cluster, just add more nodes and racks, adding additional service instances as needed. MapR rebalances the cluster automatically.
+
 ## Docker Cluster info
 
 https://github.com/docker/swarm/issues/735
