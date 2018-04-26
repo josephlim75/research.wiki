@@ -93,3 +93,26 @@ export MAPR_SUBNETS=10.0.0.0/24
 
 /opt/mapr/server/configure.sh -C cluster1.mapr_net:7222 -Z cluster1.mapr_net:5181 -HS cluster1.mapr_net -N cluster1  --isvm
 /opt/mapr/server/disksetup -F /tmp/disks.txt
+
+
+
+You can create a systemd unit file of service type oneshot for your bash script. The oneshot type represents short-lived process, usually run as one-off task. systemd waits for the process to exit before continuing on with other units.
+
+For example,
+
+## One time of SystemD service
+> 
+[Unit]
+Description=my only-once script
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /path/to/only_once_script.sh
+RemainAfterExit=true
+StandardOutput=journal
+
+[Install]
+WantedBy=multi-user.target
+Note that RemainAfterExit must be set to true if you want systemd to consider the service as active after the start action completed successfully.
+
+Take a look at Example 2 and Example 3 in the systemd docs.
