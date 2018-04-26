@@ -172,6 +172,8 @@ Then, you would add the following to the disk list file /tmp/disks.txt to be use
 
 ## Running privileged containers as system services in Swarm mode
 
+https://github.com/kylemanna/docker-openvpn/blob/master/docs/systemd.md
+
 https://suda.pl/privileged-containers-in-swarm/
 
 	[Unit]
