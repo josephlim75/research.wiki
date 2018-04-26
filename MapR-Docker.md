@@ -131,3 +131,15 @@ For example,
 Note that RemainAfterExit must be set to true if you want systemd to consider the service as active after the start action completed successfully.
 
 Take a look at Example 2 and Example 3 in the systemd https://www.freedesktop.org/software/systemd/man/systemd.service.html.
+
+## Run Docker and Login into container using nsenter
+
+    docker run --privileged -d -h $HOSTNAME --dns-search $DNS_SEARCH -v /sys/fs/cgroup:/sys/fs/cgroup:ro -p 8000:8000 -p 8004:8004 --name="$CONTAINER_NAME" $IMAGE_NAME
+
+    # Get the PID of the Heat Container
+    CONTAINER_PID="$(docker inspect --format={{.State.Pid}} $CONTAINER_NAME)"
+
+    #Use nsenter to enter the namespaces of the running Heat container.
+    nsenter -m -u -n -i -p -t $CONTAINER_PID /bin/bash
+
+    exit $?
