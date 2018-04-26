@@ -1,3 +1,15 @@
+## Disk Storage Performance
+Performance best practices
+Keep these things in mind to maximize performance when using the devicemapper storage driver.
+
+- Use direct-lvm: The loop-lvm mode is not performant and should never be used in production.
+
+- Use fast storage: Solid-state drives (SSDs) provide faster reads and writes than spinning disks.
+
+- Memory usage: the devicemapper uses more memory than some other storage drivers. Each launched container loads one or more copies of its files into memory, depending on how many blocks of the same file are being modified at the same time. Due to the memory pressure, the devicemapper storage driver may not be the right choice for certain workloads in high-density use cases.
+
+- Use volumes for write-heavy workloads: Volumes provide the best and most predictable performance for write-heavy workloads. This is because they bypass the storage driver and do not incur any of the potential overheads introduced by thin provisioning and copy-on-write. Volumes have other benefits, such as allowing you to share data among containers and persisting even when no running container is using them.
+
 ## HW Sizing
 
 Example Architecture
