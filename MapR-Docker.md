@@ -101,18 +101,19 @@ You can create a systemd unit file of service type oneshot for your bash script.
 For example,
 
 ## One time of SystemD service
+
 > 
-  [Unit]
-  Description=my only-once script
+    [Unit]
+    Description=my only-once script
 
-  [Service]
-  Type=oneshot
-  ExecStart=/bin/bash /path/to/only_once_script.sh
-  RemainAfterExit=true
-  StandardOutput=journal
+    [Service]
+    Type=oneshot
+    ExecStart=/bin/bash /path/to/only_once_script.sh
+    RemainAfterExit=true
+    StandardOutput=journal
 
-  [Install]
-  WantedBy=multi-user.target
+    [Install]
+    WantedBy=multi-user.target
   
 Note that RemainAfterExit must be set to true if you want systemd to consider the service as active after the start action completed successfully.
 
