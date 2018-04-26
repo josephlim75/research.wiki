@@ -1,3 +1,11 @@
+## Docker Cluster info
+
+https://github.com/docker/swarm/issues/735
+
+    docker -H tcp://<manager_ip:manager_port> info
+
+    curl -s http://localhost:2375/info | jq '.'
+
 ## Docker MapR PreRequisite
 >
     yum install -y \
