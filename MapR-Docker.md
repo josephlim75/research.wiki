@@ -143,3 +143,13 @@ Take a look at Example 2 and Example 3 in the systemd https://www.freedesktop.or
     nsenter -m -u -n -i -p -t $CONTAINER_PID /bin/bash
 
     exit $?
+
+## MapR File Storage
+
+The following example creates a 20 GB flat file (bs=1G specifies 1 gigabyte blocks, multiplied by count=20) at /root/storagefile:
+
+    $ dd if=/dev/zero of=/root/storagefile bs=1G count=20
+
+Then, you would add the following to the disk list file /tmp/disks.txt to be used by disksetup:
+
+    /root/storagefile
