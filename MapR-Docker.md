@@ -1,113 +1,113 @@
 ## Docker MapR PreRequisite
 >
-yum install -y \
-    gdisk \
-    bind-utils \
-    pciutils \
-    dmidecode \
-    net-tools \
-    ethtool \
-    syslinux \
-    curl \
-    device-mapper \
-    iputils \
-    libsysfs \
-    lvm2 \
-    openssl \
-    python-devel \
-    sysstat \
-    which \
-    wget \
-    hdparm \
-    sdparm \
-    rpcbind \
-    nfs-utils \
-    redhat-lsb-core \
-    atop \
-    dstat \
-    git \
-    htop \
-    iftop \
-    iotop \
-    jq \
-    lsof \
-    nc \
-    nmap \
-    ntpdate \
-    patch \
-    smartmontools \
-    tmux \
-    tree \
-    vim \
-    xml2 \
-    zsh \
-    java-1.8.0-openjdk-devel \
-    clustershell
+    yum install -y \
+      gdisk \
+      bind-utils \
+      pciutils \
+      dmidecode \
+      net-tools \
+      ethtool \
+      syslinux \
+      curl \
+      device-mapper \
+      iputils \
+      libsysfs \
+      lvm2 \
+      openssl \
+      python-devel \
+      sysstat \
+      which \
+      wget \
+      hdparm \
+      sdparm \
+      rpcbind \
+      nfs-utils \
+      redhat-lsb-core \
+      atop \
+      dstat \
+      git \
+      htop \
+      iftop \
+      iotop \
+      jq \
+      lsof \
+      nc \
+      nmap \
+      ntpdate \
+      patch \
+      smartmontools \
+      tmux \
+      tree \
+      vim \
+      xml2 \
+      zsh \
+     java-1.8.0-openjdk-devel \
+      clustershell
 
 ## GLibC in Centos6
 ### Method 1
 
 >
-  wget http://copr-be.cloud.fedoraproject.org/results/mosquito/myrepo-el6/epel-6-x86_64/glibc-2.17-55.fc20/glibc-2.17-55.el6.x86_64.rpm; \
-  wget http://copr-be.cloud.fedoraproject.org/results/mosquito/myrepo-el6/epel-6-x86_64/glibc-2.17-55.fc20/glibc-common-2.17-55.el6.x86_64.rpm; \
-  wget http://copr-be.cloud.fedoraproject.org/results/mosquito/myrepo-el6/epel-6-x86_64/glibc-2.17-55.fc20/glibc-devel-2.17-55.el6.x86_64.rpm; \
-  wget http://copr-be.cloud.fedoraproject.org/results/mosquito/myrepo-el6/epel-6-x86_64/glibc-2.17-55.fc20/glibc-headers-2.17-55.el6.x86_64.rpm
+    wget http://copr-be.cloud.fedoraproject.org/results/mosquito/myrepo-el6/epel-6-x86_64/glibc-2.17-55.fc20/glibc-2.17-55.el6.x86_64.rpm; \
+    wget http://copr-be.cloud.fedoraproject.org/results/mosquito/myrepo-el6/epel-6-x86_64/glibc-2.17-55.fc20/glibc-common-2.17-55.el6.x86_64.rpm; \
+    wget http://copr-be.cloud.fedoraproject.org/results/mosquito/myrepo-el6/epel-6-x86_64/glibc-2.17-55.fc20/glibc-devel-2.17-55.el6.x86_64.rpm; \
+    wget http://copr-be.cloud.fedoraproject.org/results/mosquito/myrepo-el6/epel-6-x86_64/glibc-2.17-55.fc20/glibc-headers-2.17-55.el6.x86_64.rpm
 
-  rpm -Uvh glibc-2.17-55.el6.x86_64.rpm \
-  glibc-common-2.17-55.el6.x86_64.rpm \
-  glibc-devel-2.17-55.el6.x86_64.rpm \
-  glibc-headers-2.17-55.el6.x86_64.rpm
+    rpm -Uvh glibc-2.17-55.el6.x86_64.rpm \
+    glibc-common-2.17-55.el6.x86_64.rpm \
+    glibc-devel-2.17-55.el6.x86_64.rpm \
+     glibc-headers-2.17-55.el6.x86_64.rpm
 
 ### Method 2
 
 >
-  yum -y install glibc-devel.i686 glibc-devel
+    yum -y install glibc-devel.i686 glibc-devel
 
   download gcc4.6.2 from : http://ftp.gnu.org/gnu/gcc/gcc-4.6.2/gcc-4.6.2.tar.gz
   Go to Terminal as root
 
-  tar xzf gcc-4.6.2.tar.gz
-  cd gcc-4.6.2
-  ./contrib/download_prerequisites
-  cd ..
-  mkdir objdir
-  cd objdir
-  $PWD/../gcc-4.6.2/configure --prefix=/opt/gcc-4.6.2
-  make
-  make install
+    tar xzf gcc-4.6.2.tar.gz
+    cd gcc-4.6.2
+    ./contrib/download_prerequisites
+    cd ..
+    mkdir objdir
+    cd objdir
+    $PWD/../gcc-4.6.2/configure --prefix=/opt/gcc-4.6.2
+    make
+    make install
 
-  mv /usr/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6.backup
-  cp /opt/gcc-4.6.2/lib64/libstdc++.so.6 /usr/lib64
-  cp /opt/gcc-4.6.2/lib64/libstdc++.so.6.0.16 /usr/lib64
+    mv /usr/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6.backup
+    cp /opt/gcc-4.6.2/lib64/libstdc++.so.6 /usr/lib64
+    cp /opt/gcc-4.6.2/lib64/libstdc++.so.6.0.16 /usr/lib64
 
 ## Check GLibC version
 
 >
-  strings libstdc++.so.6|grep GLIBC	
-  ldd --version
+    strings libstdc++.so.6|grep GLIBC	
+    ldd --version
 	
-# Add MapR user and group
+## Add MapR user and group
 
 >
-  groupadd -g 5000 mapr; \
-  useradd -g 5000 -u 5000 mapr 	
+    groupadd -g 5000 mapr; \
+    useradd -g 5000 -u 5000 mapr 	
 
-  yum install -y mapr-zookeeper mapr-cldb mapr-historyserver mapr-webserver mapr-resourcemanager mapr-nodemanager
+    yum install -y mapr-zookeeper mapr-cldb mapr-historyserver mapr-webserver mapr-resourcemanager mapr-nodemanager
 
-  maprcli  disk add -disks /dev/sdx -host 127.0.0.1
+    maprcli  disk add -disks /dev/sdx -host 127.0.0.1
     
-  docker run --rm -ti --privileged --cap-add SYS_ADMIN --cap-add SYS_RESOURCE  -p 8080:8080 -h cluster1.mapr_net --net mapr_net -v /mfs/tenantstorage/container1:/mfs mapr-centos6:1.0.2 bash
+    docker run --rm -ti --privileged --cap-add SYS_ADMIN --cap-add SYS_RESOURCE  -p 8080:8080 -h cluster1.mapr_net --net mapr_net -v /mfs/tenantstorage/container1:/mfs mapr-centos6:1.0.2 bash
   
-  docker run --rm -ti --privileged --cap-add SYS_ADMIN --cap-add SYS_RESOURCE  -p 8080:8080 -h cluster1.mapr_net --net mapr_net --device /dev/sdb1 -v /sys/fs/cgroup:/sys/fs/cgroup:ro mapr-bluedata-centos7 bash
+    docker run --rm -ti --privileged --cap-add SYS_ADMIN --cap-add SYS_RESOURCE  -p 8080:8080 -h cluster1.mapr_net --net mapr_net --device /dev/sdb1 -v /sys/fs/cgroup:/sys/fs/cgroup:ro mapr-bluedata-centos7 bash
   
-  docker run --rm -ti --privileged --cap-add SYS_ADMIN --cap-add SYS_RESOURCE  -p 8080:8080 -h cluster1.mapr_net --net mapr_net --device /dev/sdb1 -v /sys/fs/cgroup:/sys/fs/cgroup:ro centos7-systemd bash 
+    docker run --rm -ti --privileged --cap-add SYS_ADMIN --cap-add SYS_RESOURCE  -p 8080:8080 -h cluster1.mapr_net --net mapr_net --device /dev/sdb1 -v /sys/fs/cgroup:/sys/fs/cgroup:ro centos7-systemd bash 
 
-  docker run --rm -ti --privileged --cap-add SYS_ADMIN --cap-add SYS_RESOURCE  -p 8080:8080 -p 8443:8443 -h cluster1.mapr_net --net mapr_net --device /dev/sdb1 -v /sys/fs/cgroup:/sys/fs/cgroup:ro josephlim75/mapr-control:1.0.0-centos7 /opt/mapr/bin/start-mapr
+    docker run --rm -ti --privileged --cap-add SYS_ADMIN --cap-add SYS_RESOURCE  -p 8080:8080 -p 8443:8443 -h cluster1.mapr_net --net mapr_net --device /dev/sdb1 -v /sys/fs/cgroup:/sys/fs/cgroup:ro josephlim75/mapr-control:1.0.0-centos7 /opt/mapr/bin/start-mapr
 
-  export MAPR_SUBNETS=10.0.0.0/24
+    export MAPR_SUBNETS=10.0.0.0/24
 
-  /opt/mapr/server/configure.sh -C cluster1.mapr_net:7222 -Z cluster1.mapr_net:5181 -HS cluster1.mapr_net -N cluster1  --isvm
-  /opt/mapr/server/disksetup -F /tmp/disks.txt
+    /opt/mapr/server/configure.sh -C cluster1.mapr_net:7222 -Z cluster1.mapr_net:5181 -HS cluster1.mapr_net -N cluster1  --isvm
+    /opt/mapr/server/disksetup -F /tmp/disks.txt
 
 
 ## One time of SystemD service
