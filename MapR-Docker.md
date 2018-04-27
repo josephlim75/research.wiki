@@ -283,3 +283,25 @@ OR
 The problem is that Hive is not really a single machine program.  It has part that runs locally and part that runs all over the cluster.  The preferred setting would be to have your data file in maprFS and use a path like `maprfs:///mapr/cluster-name/user/foo/blah/bam`
 
 This would allow you to see the file via NFS as well as from a map-reduce program such as Hive runs
+
+## Working with ISILON
+
+Update to the original scenario.  
+
+In MapR-4.1 and MapR-5.0 I have verified that you can perform the following and it will work with Isilon 7.2.0.1 (I have not tested older versions of Isilon)
+
+You will need to modify 
+
+    > /opt/mapr/hadoop/hadoop-2*/etc/hadoop/core-site.xml
+
+ with the following:
+
+    <property>
+      <name>fs.hdfs.impl</name>
+      <value>org.apache.hadoop.hdfs.DistributedFileSystem</value>
+    </property>
+
+You can then run commands such as follows to be able to perform FS activities on Isilon:
+    hadoop fs -ls hdfs://isilon.ip.address:8020/pathname
+ 
+More extensive testing would need to be done to validate if this extends to all ecosystem/etc.  Note that you may need to restart NM/RM/etc in order for MR jobs to be able to leverage this.
