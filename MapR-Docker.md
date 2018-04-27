@@ -270,3 +270,16 @@ To check the status and logs of your service, you can use systemctl status and j
 
     $ sudo systemctl status my-service@INSTANCE_NAME.service
     $ sudo journalctl --unit my-service@INSTANCE_NAME.service -r
+
+## Hadoop remote
+
+    hadoop fs -cp file://data/test.xls hdfs://192.16.4.43:9000/user/data/
+OR 
+    hadoop fs -cp file://data/test.xls hdfs://NameNode1:9000/user/data/
+
+     $hive -e 'select * from test' > /home/test/abc.txt | scp /home/test/abc.txt 
+     username@remote_hostname:/remote_directory/path
+
+The problem is that Hive is not really a single machine program.  It has part that runs locally and part that runs all over the cluster.  The preferred setting would be to have your data file in maprFS and use a path like `maprfs:///mapr/cluster-name/user/foo/blah/bam`
+
+This would allow you to see the file via NFS as well as from a map-reduce program such as Hive runs
